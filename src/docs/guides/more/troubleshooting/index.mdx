@@ -40,21 +40,16 @@ If encountering flashing issues in Next.js:
 
 ### 4. TailwindCSS Classnames Not Overriding in react-native-web
 
-To ensure Tailwind styles override with higher specificity, add `important: 'html'` to your `tailwind.config.js`.
+To ensure Tailwind styles override with higher specificity in Tailwind v4, use the `important` configuration in your `global.css`:
 
-```jsx
-// tailwind.config.js
-module.exports = {
-  ...
-  important: 'html',
-  ...
-}
+```css
+@import "tailwindcss/utilities.css" important(html);
 ```
 
 ## Known Issues
 
 - `placeholder` does not work with CSS tokens.
-- `dark:` does not function with "class" as a strategy in native devices.
+- `dark:` class strategy now works on both web and native in v5.
 
 ## Still Facing Issues?
 
