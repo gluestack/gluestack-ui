@@ -1089,6 +1089,11 @@ const NATIVEWIND_V5_GLOBAL_CSS = `@import "tailwindcss/theme.css" layer(theme);
 @import "tailwindcss/utilities.css";
 @import "nativewind/theme";
 
+@theme {
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+}
+
 /* ─── Theme: design tokens (light / dark) ─────────────────────────
    Three selectors, two purposes:
    1. :root              — light defaults (all platforms)
