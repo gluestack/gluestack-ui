@@ -1,5 +1,11 @@
 # @gluestack-ui/core
 
+## 5.0.17
+
+### Patch Changes
+
+- 151176e: Fix Radio.web focus/blur handler composition by replacing the comma operator with `composeEventHandlers(handleFocus, focusProps.onFocus)` and `composeEventHandlers(handleBlur, focusProps.onBlur)`, so internal focus state updates and Oxc JSX transforms succeed.
+
 ## 5.0.16
 
 ### Patch Changes
