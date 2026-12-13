@@ -4,6 +4,11 @@
 
 @import "nativewind/theme";
 
+@theme {
+  --text-2xs: 0.625rem;
+  --text-2xs--line-height: 1.4;
+}
+
 /* ─── Default theme tokens (light / dark) ────────────────────────
    Light = :root defaults. Dark = .dark class (set by NativeWind's
    useColorScheme / setColorScheme). Dynamic themes override these
