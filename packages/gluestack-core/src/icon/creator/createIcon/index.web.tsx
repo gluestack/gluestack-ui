@@ -34,7 +34,7 @@ export type IIconComponentType<IconProps> = React.ForwardRefExoticComponent<
 >;
 
 const ChildPath = ({ element, fill, stroke: pathStroke }: any) => {
-  const pathStrokeColor = pathStroke || '';
+  const pathStrokeColor = pathStroke || undefined;
   const fillColor = fill || '';
 
   if (!element) {
