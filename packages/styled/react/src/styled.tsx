@@ -1932,7 +1932,8 @@ export function verboseStyled<
 
     // START: Unable to optimize because of useEffect overhead and stableHash to prevent rerender
     useEffect(() => {
-      onChange((colorMode: any) => {
+      // Return the unsubscribe function so the listener is removed on unmount.
+      return onChange((colorMode: any) => {
         // setCOLOR_MODE(colorMode);
         const {
           mergedBaseStyleCSSIds,
@@ -1981,30 +1982,6 @@ export function verboseStyled<
         //   mergedSxDescendantsStyle
         // );
       });
-      // remove onchage listener on unmount
-      () =>
-        onChange((colorMode: any) => {
-          // setCOLOR_MODE(colorMode);
-          setStateAndColorModeCssIdsAndProps(
-            colorMode,
-            states,
-            variantProps,
-            theme,
-            componentStyleIds,
-            sxComponentStyleIds,
-            componentBaseStyleFlatternStyleIdObject,
-            componentVariantFlatternStyleIdObject,
-            componentCompoundVariantFlatternStyleIdObject,
-            componentDescendantFlattenStyles,
-            sxBaseStyleFlatternStyleObject.current,
-            sxVariantFlatternStyleObject,
-            sxCompoundVariantFlatternStyleObject,
-            sxDescendantFlattenStyles.current,
-            componentDescendantStyleIds,
-            sxDescendantStyleIds,
-            activeThemes
-          );
-        });
     }, []);
 
     useEffect(() => {

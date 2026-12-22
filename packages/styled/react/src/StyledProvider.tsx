@@ -158,7 +158,7 @@ export const StyledProvider: React.FC<{
         }
       }
     }
-    onChange((currentColor: string) => {
+    return onChange((currentColor: string) => {
       // only for web
       if (Platform.OS === 'web' && !_experimentalNestedProvider) {
         const documentElement = document.documentElement;

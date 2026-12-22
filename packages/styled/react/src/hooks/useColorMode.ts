@@ -8,14 +8,10 @@ import { useState, useEffect } from 'react';
 export const useColorMode = () => {
   const [currentColorMode, setCurrentColorMode] = useState(get());
   useEffect(() => {
-    onChange((colorMode: any) => {
+    // Return the unsubscribe function so the listener is removed on unmount.
+    return onChange((colorMode: any) => {
       setCurrentColorMode(colorMode);
     });
-    // remove onchage listener on unmount
-    () =>
-      onChange((colorMode: any) => {
-        setCurrentColorMode(colorMode);
-      });
   }, []);
 
   return currentColorMode;
