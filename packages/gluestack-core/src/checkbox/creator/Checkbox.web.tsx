@@ -113,6 +113,9 @@ export const Checkbox = (StyledCheckbox: any) =>
         role="label"
         // remove in future, role="label" is not supported in react-native-web, PR is open
         accessibilityRole="label"
+        // The hidden <input> is the control and takes the keys. Without this,
+        // react-native-web makes the label a tab stop of its own that does nothing.
+        tabIndex={-1}
         ref={mergedRef}
         states={{
           checked: isChecked || isCheckedProp,
