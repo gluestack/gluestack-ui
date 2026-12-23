@@ -1,7 +1,6 @@
 import React, { createContext, forwardRef } from 'react';
 import { useCheckboxGroup } from '../aria';
 import { useCheckboxGroupState } from '@react-stately/checkbox';
-import { useFormControlContext } from '../../form-control/creator';
 export const CheckboxGroupContext = createContext<any>(null);
 
 const CheckboxGroup = (StyledCheckboxGroup: any) =>
@@ -20,12 +19,10 @@ const CheckboxGroup = (StyledCheckboxGroup: any) =>
       state
     );
 
-    const formControlContext = useFormControlContext();
-
     return (
-      <CheckboxGroupContext.Provider
-        value={{ state: { ...formControlContext, ...state } }}
-      >
+      // useCheckboxGroupItem looks up the group by the identity of this state
+      // object, so pass it as is and not as a copy.
+      <CheckboxGroupContext.Provider value={{ state }}>
         <StyledCheckboxGroup {...groupProps} {...props} ref={ref}>
           {children}
         </StyledCheckboxGroup>
