@@ -17,6 +17,7 @@ export interface InputProps {
   isInvalid?: boolean;
   isReadOnly?: boolean;
   isRequired?: boolean;
+  accessibilityLabel?: string;
   onFocus?: (e: any) => void;
   onBlur?: (e: any) => void;
   [key: string]: any;
@@ -31,7 +32,8 @@ export const Input = (StyledInput: any) =>
         onKeyPress,
         name,
         type = 'text',
-        'aria-label': ariaLabel = 'Input Field',
+        accessibilityLabel,
+        'aria-label': ariaLabel = accessibilityLabel ?? 'Input Field',
         secureTextEntry,
         editable,
         disabled,

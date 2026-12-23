@@ -10,7 +10,8 @@ export const Textarea = (StyledTextarea: any) =>
         children,
         multiline = true,
         onKeyPress,
-        'aria-label': ariaLabel = 'Input Field',
+        accessibilityLabel,
+        'aria-label': ariaLabel = accessibilityLabel ?? 'Input Field',
         ...props
       }: any,
       ref?: any
