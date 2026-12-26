@@ -1,4 +1,5 @@
 import React, { forwardRef, memo } from 'react';
+import { StyleSheet } from 'react-native';
 import { headingStyle } from './styles';
 import type { VariantProps } from '@gluestack-ui/utils/nativewind-utils';
 type IHeadingProps = VariantProps<typeof headingStyle> &
@@ -158,7 +159,7 @@ const MappedHeading = memo(
 
 const Heading = memo(
   forwardRef<HTMLHeadingElement, IHeadingProps>(function Heading(
-    { className, size = 'lg', as: AsComp, ...props },
+    { className, size = 'lg', as: AsComp, style, ...props },
     ref
   ) {
     const {
@@ -185,6 +186,7 @@ const Heading = memo(
             highlight: highlight as boolean,
             class: className,
           })}
+          style={StyleSheet.flatten(style)}
           {...props}
           ref={ref}
         />
@@ -192,7 +194,13 @@ const Heading = memo(
     }
 
     return (
-      <MappedHeading className={className} size={size} ref={ref} {...props} />
+      <MappedHeading
+        className={className}
+        size={size}
+        style={StyleSheet.flatten(style)}
+        ref={ref}
+        {...props}
+      />
     );
   })
 );
