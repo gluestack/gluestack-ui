@@ -463,7 +463,8 @@ async function generateFiles() {
 
   for (const file of mdxFiles) {
     const relativePath = path.relative(DOCS_DIR, file);
-    const urlPath = `/ui/docs/${relativePath.replace(/\.mdx$/, '')}`;
+    // Docs live in <dir>/index.mdx and are served at /<dir>, without "/index"
+    const urlPath = `/ui/docs/${relativePath.replace(/(\/index)?\.mdx$/, '')}`;
     const rawContent = fs.readFileSync(file, 'utf-8');
 
     const cleanedContent = cleanMDX(rawContent);
