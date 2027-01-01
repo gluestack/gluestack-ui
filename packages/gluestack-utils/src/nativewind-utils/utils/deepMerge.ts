@@ -11,7 +11,7 @@ export function deepMergeObjects(...objects: any) {
           return;
         }
         if (isObject(obj[key])) {
-          if (!prev[key]) {
+          if (!prev[key] || !isObject(prev[key])) {
             prev[key] = {};
           }
           prev[key] = deepMergeObjects(prev[key], obj[key]);
