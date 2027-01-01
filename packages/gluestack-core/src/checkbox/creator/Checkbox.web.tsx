@@ -43,7 +43,7 @@ export const Checkbox = (StyledCheckbox: any) =>
     const { isHovered } = useHover({}, _ref);
     const { focusProps, isFocusVisible } = useFocusRing();
     const ariaLabel =
-      combinedProps['aria-label'] || combinedProps.value || 'Checkbox';
+      combinedProps['aria-label'] || (children ? undefined : combinedProps.value || 'Checkbox');
 
     const mergedRef = mergeRefs([ref, _ref]);
 
